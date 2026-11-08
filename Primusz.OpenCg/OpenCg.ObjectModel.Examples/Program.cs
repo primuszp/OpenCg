@@ -8,6 +8,7 @@ namespace OpenCg.ObjectModel.Examples
         [STAThread]
         private static void Main()
         {
+            System.IO.Directory.SetCurrentDirectory(AppContext.BaseDirectory);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm());

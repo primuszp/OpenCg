@@ -44,13 +44,14 @@ This repository keeps the wrapper usable on modern .NET and includes fixes for i
 ## Requirements
 
 - Windows
-- .NET 6 SDK
+- .NET 10 SDK
 - NVIDIA Cg 3.1 runtime installed and available to the example application
 - OpenGL-capable GPU/driver with compatibility-profile support
 
 Notes:
 
-- `OpenCg.Examples` targets `net6.0-windows` and is built as `x86`.
+- `OpenCg.Examples` targets `net10.0-windows` and is built as `x86`.
+- Both example launchers require the x86 .NET 10 Desktop Runtime when run framework-dependent.
 - The examples expect the `.cg` shader files and selected data assets to be copied next to the executable during build.
 - Cg is a 32-bit-era runtime in this project setup, so make sure the native `cg.dll` and `cgGL.dll` versions match the process architecture.
 
@@ -69,7 +70,7 @@ The project currently builds with warnings from legacy APIs and platform-specifi
 Start the examples project from Visual Studio, or run the built executable from:
 
 ```text
-Primusz.OpenCg\OpenCg.Examples\bin\Debug\net6.0-windows\
+Primusz.OpenCg\OpenCg.Examples\bin\Debug\net10.0-windows\
 ```
 
 The example launcher currently includes these samples:

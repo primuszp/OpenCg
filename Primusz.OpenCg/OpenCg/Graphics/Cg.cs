@@ -716,6 +716,9 @@ namespace OpenCg.Graphics
         /// <param name="nz">Number of points at which to evaluate the program in the z direction.</param>
         public static void EvaluateProgram(CgProgram program, [In][Out]float[] buf, int ncomps, int nx, int ny, int nz)
         {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+            int required = GetEvaluationBufferLength(ncomps, nx, ny, nz);
+            if (buf.Length < required) throw new ArgumentException("The buffer is too small for the requested evaluation.", nameof(buf));
             cgEvaluateProgram(program, buf, ncomps, nx, ny, nz);
         }
 
@@ -735,9 +738,18 @@ namespace OpenCg.Graphics
         /// <returns>Buffer in which to store the results of program evaluation.</returns>
         public static float[] EvaluateProgram(CgProgram program, int ncomps, int nx, int ny, int nz)
         {
-            var retValue = new float[ncomps * nx * ny * nz];
-            cgEvaluateProgram(program, retValue, ncomps, nx, ny, nz);
+            var retValue = new float[GetEvaluationBufferLength(ncomps, nx, ny, nz)];
+            EvaluateProgram(program, retValue, ncomps, nx, ny, nz);
             return retValue;
+        }
+
+        private static int GetEvaluationBufferLength(int ncomps, int nx, int ny, int nz)
+        {
+            if (ncomps < 0 || ncomps > 3) throw new ArgumentOutOfRangeException(nameof(ncomps));
+            if (nx < 0) throw new ArgumentOutOfRangeException(nameof(nx));
+            if (ny < 0) throw new ArgumentOutOfRangeException(nameof(ny));
+            if (nz < 0) throw new ArgumentOutOfRangeException(nameof(nz));
+            return checked(ncomps * nx * ny * nz);
         }
 
         /// <summary>

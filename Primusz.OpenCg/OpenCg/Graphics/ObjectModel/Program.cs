@@ -116,9 +116,7 @@ namespace OpenCg.Graphics.ObjectModel
 
         public float[] Evaluate(int componentCount, int x, int y, int z)
         {
-            var values = new float[componentCount * x * y * z];
-            Cg.EvaluateProgram(Handle, values, componentCount, x, y, z);
-            return values;
+            return Cg.EvaluateProgram(Handle, componentCount, x, y, z);
         }
 
         public Parameter GetFirstParameter(CgEnum nameSpace)
