@@ -269,7 +269,7 @@ namespace OpenCg.Examples.OpenTK.Basic
             Cg.UpdateProgramParameters(cgVertexProgram);
             Cg.UpdateProgramParameters(cgFragmentProgram);
 
-            GL.Begin(BeginMode.Quads);
+            GL.Begin(PrimitiveType.Quads);
             GL.Normal3(0, 1, 0);
             GL.Vertex3(12, -2, -12);
             GL.Vertex3(-12, -2, -12);

@@ -213,7 +213,7 @@ namespace OpenCg.Examples.OpenTK.Basic
                     cb = { 0, 0, 1 },
                     cc = { 0.7f, 0.7f, 1 };
 
-            GL.Begin(BeginMode.Triangles);
+            GL.Begin(PrimitiveType.Triangles);
             {
                 TriangleDivide(subdivisions, a, b, c, ca, cb, cc);
             }

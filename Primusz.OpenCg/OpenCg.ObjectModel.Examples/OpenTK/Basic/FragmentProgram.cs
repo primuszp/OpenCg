@@ -174,7 +174,7 @@ namespace OpenCg.ObjectModel.Examples.OpenTK.Basic
         {
             double piOverStarPoints = Math.PI/starPoints, angle = 0.0;
 
-            GL.Begin(BeginMode.TriangleFan);
+            GL.Begin(PrimitiveType.TriangleFan);
             {
                 /* Center of star */
 

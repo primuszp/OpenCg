@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Security;
-using System.Security.Permissions;
 using System.Runtime.InteropServices;
 
 namespace OpenCg.Graphics
 {
-    [SecurityPermission(SecurityAction.Demand, UnmanagedCode = true)]
     public static partial class Cg
     {
         #region Private Constants

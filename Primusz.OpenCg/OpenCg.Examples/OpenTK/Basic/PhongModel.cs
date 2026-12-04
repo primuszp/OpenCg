@@ -272,7 +272,7 @@ namespace OpenCg.Examples.OpenTK.Basic
 
         private static void DrawMesh(ObjMesh mesh)
         {
-            GL.Begin(BeginMode.Triangles);
+            GL.Begin(PrimitiveType.Triangles);
             foreach (ObjVertex vertex in mesh.Vertices)
             {
                 GL.TexCoord2(vertex.TexCoord);

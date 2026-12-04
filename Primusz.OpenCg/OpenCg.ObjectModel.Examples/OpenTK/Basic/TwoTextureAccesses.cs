@@ -190,7 +190,7 @@ namespace OpenCg.ObjectModel.Examples.OpenTK.Basic
 
             EnableTextureParameter(fragmentParamDecal);
 
-            GL.Begin(BeginMode.Triangles);
+            GL.Begin(PrimitiveType.Triangles);
             {
                 GL.TexCoord2(0, 0);
                 GL.Vertex2(-0.8f, 0.8f);

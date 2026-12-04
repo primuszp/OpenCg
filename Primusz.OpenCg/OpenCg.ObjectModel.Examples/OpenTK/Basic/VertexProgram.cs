@@ -122,7 +122,7 @@ namespace OpenCg.ObjectModel.Examples.OpenTK.Basic
             OpenCg.Graphics.ObjectModel.OpenGL.ProgramExtensions.Bind(cgVertexProgram);
             CgGL.EnableProfile(cgVertexProfile);
 
-            GL.Begin(BeginMode.Triangles);
+            GL.Begin(PrimitiveType.Triangles);
             {
                 GL.Vertex2(-0.8f, +0.8f);
                 GL.Vertex2(+0.8f, +0.8f);

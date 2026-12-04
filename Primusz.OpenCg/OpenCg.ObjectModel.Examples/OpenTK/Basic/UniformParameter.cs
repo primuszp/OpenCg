@@ -180,7 +180,7 @@ namespace OpenCg.ObjectModel.Examples.OpenTK.Basic
 
             UpdateProgramParameters(cgVertexProgram);
 
-            GL.Begin(BeginMode.TriangleFan);
+            GL.Begin(PrimitiveType.TriangleFan);
 
             /* Center of star */
 

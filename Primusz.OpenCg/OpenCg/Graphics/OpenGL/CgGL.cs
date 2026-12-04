@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Text;
 using System.Collections.Generic;
-using System.Security.Permissions;
 using System.Runtime.InteropServices;
 
 namespace OpenCg.Graphics.OpenGL
 {
-    [SecurityPermission(SecurityAction.Demand, UnmanagedCode = true)]
     public static partial class CgGL
     {
         #region Profile Functions
