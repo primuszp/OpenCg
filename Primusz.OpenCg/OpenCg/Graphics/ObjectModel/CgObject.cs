@@ -61,7 +61,8 @@ namespace OpenCg.Graphics.ObjectModel
                 return;
             }
 
-            if (OwnsHandle)
+            // The Cg runtime is not thread-safe: never call it from the finalizer thread, leak instead.
+            if (disposing && OwnsHandle)
             {
                 ReleaseHandle();
             }
